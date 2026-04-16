@@ -8,14 +8,14 @@ describe('Pruebas Unitarias - Hola Mundo API', () => {
     expect(res.statusCode).toBe(200);
   });
 
-  test('GET / debería retornar el mensaje Hola Mundo', async () => {
+  test('GET / debería retornar HTML', async () => {
     const res = await request(app).get('/');
-    expect(res.body.message).toBe('¡Hola Mundo! 🌍');
+    expect(res.headers['content-type']).toMatch(/html/);
   });
 
-  test('GET / debería retornar status running', async () => {
+  test('GET / debería contener Hola Mundo en el HTML', async () => {
     const res = await request(app).get('/');
-    expect(res.body.status).toBe('running');
+    expect(res.text).toContain('Hola Mundo');
   });
 
   test('GET /health debería retornar OK', async () => {
